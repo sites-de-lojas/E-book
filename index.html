@@ -1,0 +1,1855 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Precifique Sem Medo — Guia Interativo | Emy Emys</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    /* ==========================================================================
+       1. PALETA EDITORIAL & EMPREENDEDORA (Verde-Esmeralda + Terracota + Areia)
+       ========================================================================== */
+    :root {
+      --bg-page: #f8f7f4;           /* Off-white areia suave (conforto visual) */
+      --bg-surface: #ffffff;        /* Cartões brancos puros */
+      --bg-subtle: #efede8;         /* Cinza-areia para painéis de resultado */
+      --bg-teal-soft: #e6f2f2;      /* Verde-água bem claro para destaques */
+      --bg-coral-soft: #fdf0ed;     /* Coral suave para alertas */
+      --bg-gold-soft: #fef6e6;      /* Dourado suave para dicas */
+      --bg-success-soft: #e8f7f0;   /* Verde-lucro suave */
+
+      --text-primary: #142223;      /* Carvão esverdeado profundo */
+      --text-secondary: #465758;    /* Cinza-ardósia legível */
+      --text-muted: #6e7f80;
+
+      --brand-primary: #0f3d3e;     /* Verde-Esmeralda Profundo (autoridade/dinheiro) */
+      --brand-primary-light: #195e60;
+      --brand-cta: #e05a47;         /* Terracota / Coral Vibrante (alta conversão) */
+      --brand-cta-hover: #c94836;
+      --brand-gold: #d48c1c;        /* Ouro quente para detalhes */
+
+      --success: #0d8a58;
+      --danger: #d93829;
+
+      --border-light: #dfe3e2;
+      --border-accent: #b8d4d4;
+
+      --shadow-sm: 0 2px 10px rgba(15, 61, 62, 0.04);
+      --shadow-md: 0 14px 34px rgba(15, 61, 62, 0.08);
+      --radius-md: 12px;
+      --radius-lg: 20px;
+      --max-width: 840px;
+    }
+
+    /* ==========================================================================
+       2. RESET E TIPOGRAFIA
+       ========================================================================== */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      line-height: 1.24;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    /* ==========================================================================
+       3. BARRA DE PROGRESSO E TOPBAR STICKY
+       ========================================================================== */
+    .progress-track {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: rgba(15, 61, 62, 0.08);
+      z-index: 1000;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--brand-primary), var(--brand-cta), var(--brand-gold));
+      transition: width 0.1s ease-out;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 4px;
+      z-index: 900;
+      background: rgba(248, 247, 244, 0.9);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .topbar-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand-tag {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: var(--brand-primary);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      white-space: nowrap;
+    }
+
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--brand-cta);
+    }
+
+    .nav-pills {
+      display: flex;
+      gap: 0.35rem;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 2px;
+    }
+
+    .nav-pills::-webkit-scrollbar {
+      display: none;
+    }
+
+    .nav-pill {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      text-decoration: none;
+      padding: 0.36rem 0.78rem;
+      border-radius: 999px;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    .nav-pill:hover {
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+    }
+
+    .nav-pill.active {
+      background: var(--brand-primary);
+      color: #ffffff;
+    }
+
+    /* ==========================================================================
+       4. HERO / CAPA DE ALTO IMPACTO
+       ========================================================================== */
+    .hero {
+      padding: 4.5rem 1.25rem 3.75rem;
+      background: linear-gradient(135deg, #0f3d3e 0%, #164e50 60%, #1d5c5e 100%);
+      color: #ffffff;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      top: -30%;
+      right: -10%;
+      width: 480px;
+      height: 480px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(224, 90, 71, 0.28) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #ffd89b;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 216, 155, 0.3);
+      padding: 0.38rem 0.9rem;
+      border-radius: 999px;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.3rem, 5.2vw, 3.5rem);
+      font-weight: 800;
+      margin-bottom: 1rem;
+      color: #ffffff;
+    }
+
+    .hero h1 span {
+      color: #ff9482;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1.05rem, 2.2vw, 1.22rem);
+      color: #d7e6e6;
+      max-width: 650px;
+      margin-bottom: 1.85rem;
+    }
+
+    .pillars {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 2.1rem;
+    }
+
+    .pillar-badge {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 0.42rem 0.92rem;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #ffffff;
+      backdrop-filter: blur(4px);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 700;
+      padding: 0.8rem 1.45rem;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .btn-cta {
+      background: var(--brand-cta);
+      color: #ffffff;
+      box-shadow: 0 6px 20px rgba(224, 90, 71, 0.35);
+    }
+
+    .btn-cta:hover {
+      background: var(--brand-cta-hover);
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: var(--brand-primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--brand-primary-light);
+    }
+
+    .btn-outline-hero {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+    }
+
+    .btn-outline-hero:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .btn-secondary {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      border: 1px solid var(--border-light);
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-subtle);
+    }
+
+    .btn-sm {
+      padding: 0.52rem 0.95rem;
+      font-size: 0.83rem;
+      border-radius: 8px;
+    }
+
+    /* ==========================================================================
+       5. ESTRUTURA DOS CAPÍTULOS (SCROLLYTELLING)
+       ========================================================================== */
+    main {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 5rem;
+    }
+
+    .chapter {
+      padding: 3.25rem 0;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .chapter:last-of-type {
+      border-bottom: none;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .chapter-header {
+      margin-bottom: 1.5rem;
+    }
+
+    .chapter-num {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--brand-cta);
+      margin-bottom: 0.4rem;
+    }
+
+    .chapter h2 {
+      font-size: clamp(1.55rem, 3.3vw, 2.1rem);
+      margin-bottom: 0.65rem;
+    }
+
+    .chapter-lead {
+      font-size: 1.07rem;
+      color: var(--text-secondary);
+    }
+
+    p {
+      margin-bottom: 1.1rem;
+      color: var(--text-primary);
+    }
+
+    /* ==========================================================================
+       6. COMPONENTES EDITORIAIS
+       ========================================================================== */
+    .callout {
+      background: var(--bg-teal-soft);
+      border-left: 4px solid var(--brand-primary);
+      padding: 1.15rem 1.35rem;
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      margin: 1.5rem 0;
+    }
+
+    .callout-title {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--brand-primary);
+      margin-bottom: 0.35rem;
+      display: block;
+    }
+
+    .callout-warn {
+      background: var(--bg-gold-soft);
+      border-left-color: var(--brand-gold);
+    }
+
+    .callout-warn .callout-title {
+      color: #9a630d;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+
+    .concept-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .concept-card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 0.45rem;
+      color: var(--brand-primary);
+    }
+
+    .concept-card p {
+      font-size: 0.94rem;
+      color: var(--text-secondary);
+      margin-bottom: 0;
+    }
+
+    .formula-box {
+      background: var(--brand-primary);
+      color: #ffffff;
+      padding: 1.4rem 1.55rem;
+      border-radius: var(--radius-md);
+      margin: 1.5rem 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .formula-box .label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #ffd89b;
+      display: block;
+      margin-bottom: 0.4rem;
+    }
+
+    .formula-box .eq {
+      font-size: clamp(1.08rem, 2.5vw, 1.32rem);
+      font-weight: 800;
+      line-height: 1.4;
+    }
+
+    .formula-box .sub {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.87rem;
+      color: #d7e6e6;
+      margin-top: 0.5rem;
+      margin-bottom: 0;
+    }
+
+    /* Passo a passo visual (Estudo de caso completo) */
+    .steps-timeline {
+      display: grid;
+      gap: 0.85rem;
+      margin: 1.5rem 0;
+    }
+
+    .step-row {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      padding: 1rem 1.2rem;
+      border-radius: var(--radius-md);
+    }
+
+    .step-badge {
+      flex-shrink: 0;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--brand-primary);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .apply-box {
+      background: var(--bg-success-soft);
+      border: 1px solid #b3e5cf;
+      border-radius: var(--radius-md);
+      padding: 1.15rem 1.35rem;
+      margin-top: 1.75rem;
+    }
+
+    .apply-box-header {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: 800;
+      font-size: 0.88rem;
+      color: var(--success);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.45rem;
+    }
+
+    .apply-box ul {
+      padding-left: 1.2rem;
+      margin: 0;
+    }
+
+    .apply-box li {
+      font-size: 0.94rem;
+      color: #0b462e;
+      margin-bottom: 0.3rem;
+    }
+
+    /* ==========================================================================
+       7. CALCULADORAS E SIMULADORES INTERATIVOS
+       ========================================================================== */
+    .tool-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-accent);
+      border-top: 4px solid var(--brand-primary);
+      border-radius: var(--radius-lg);
+      padding: 1.55rem;
+      margin: 2rem 0;
+      box-shadow: var(--shadow-md);
+    }
+
+    .tool-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      background: var(--bg-teal-soft);
+      color: var(--brand-primary);
+      padding: 0.28rem 0.7rem;
+      border-radius: 6px;
+      margin-bottom: 0.65rem;
+    }
+
+    .tool-card h3 {
+      font-size: 1.26rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .tool-desc {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      margin-bottom: 1.25rem;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 0.9rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .field label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .field input {
+      width: 100%;
+      padding: 0.65rem 0.8rem;
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--text-primary);
+      background: #fbfbfa;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .field input:focus {
+      outline: none;
+      border-color: var(--brand-primary);
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(15, 61, 62, 0.12);
+    }
+
+    .lote-table-wrap {
+      overflow-x: auto;
+      margin-bottom: 1rem;
+    }
+
+    .lote-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 540px;
+    }
+
+    .lote-table th {
+      text-align: left;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      padding: 0.5rem 0.4rem;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .lote-table td {
+      padding: 0.4rem 0.35rem;
+    }
+
+    .lote-table input {
+      width: 100%;
+      padding: 0.5rem 0.6rem;
+      border: 1px solid var(--border-light);
+      border-radius: 7px;
+      font-size: 0.88rem;
+    }
+
+    .lote-cost-cell {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--brand-primary);
+      white-space: nowrap;
+    }
+
+    .btn-remove {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 1.15rem;
+      padding: 0.2rem 0.45rem;
+      border-radius: 6px;
+    }
+
+    .btn-remove:hover {
+      background: var(--bg-coral-soft);
+      color: var(--danger);
+    }
+
+    .result-panel {
+      background: var(--bg-subtle);
+      border-radius: var(--radius-md);
+      padding: 1.2rem;
+      margin-top: 1rem;
+    }
+
+    .result-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+      gap: 0.85rem;
+    }
+
+    .metric {
+      background: var(--bg-surface);
+      padding: 0.88rem 1rem;
+      border-radius: 10px;
+      border: 1px solid var(--border-light);
+    }
+
+    .metric-label {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      display: block;
+      margin-bottom: 0.2rem;
+    }
+
+    .metric-value {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .metric-value.highlight {
+      color: var(--brand-cta);
+    }
+
+    .metric-value.good {
+      color: var(--success);
+    }
+
+    .metric-value.bad {
+      color: var(--danger);
+    }
+
+    .result-note {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      margin-top: 0.85rem;
+      margin-bottom: 0;
+    }
+
+    .alert-inline {
+      background: var(--bg-coral-soft);
+      color: var(--danger);
+      border: 1px solid #f7c3bc;
+      padding: 0.75rem 1rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-top: 0.85rem;
+      display: none;
+    }
+
+    /* Checklist Interativo */
+    .checklist {
+      display: grid;
+      gap: 0.55rem;
+      margin: 1rem 0;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.7rem;
+      background: var(--bg-subtle);
+      padding: 0.75rem 0.95rem;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.2s;
+      user-select: none;
+    }
+
+    .check-item:hover {
+      background: #e5e2db;
+    }
+
+    .check-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--brand-primary);
+      cursor: pointer;
+    }
+
+    .check-item.checked span {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    .check-progress-bar {
+      height: 8px;
+      background: var(--border-light);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 0.75rem;
+    }
+
+    .check-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--success);
+      transition: width 0.25s ease;
+    }
+
+    /* Barra visual de composição do preço */
+    .comp-bar {
+      display: flex;
+      height: 14px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: #dfe3e2;
+      margin: 1rem 0 0.6rem;
+    }
+
+    .comp-seg-custo { background: #0f3d3e; transition: width 0.3s; }
+    .comp-seg-taxa  { background: #d48c1c; transition: width 0.3s; }
+    .comp-seg-imp   { background: #e05a47; transition: width 0.3s; }
+    .comp-seg-marg  { background: #0d8a58; transition: width 0.3s; }
+
+    .comp-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+
+    .legend-dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      margin-right: 4px;
+    }
+
+    /* Rodapé */
+    footer {
+      background: var(--brand-primary);
+      color: #d7e6e6;
+      padding: 3.25rem 1.25rem;
+      text-align: center;
+    }
+
+    footer p {
+      max-width: 580px;
+      margin: 0 auto 0.75rem;
+      font-size: 0.94rem;
+      color: #d7e6e6;
+    }
+
+    footer strong {
+      color: #ffffff;
+    }
+
+    .signature {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      color: #ffd89b;
+      font-size: 1.1rem;
+      margin-top: 1.2rem;
+    }
+
+    @media (max-width: 600px) {
+      .hero { padding: 3.25rem 1rem 2.75rem; }
+      .chapter { padding: 2.5rem 0; }
+      .tool-card { padding: 1.15rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Barra de progresso de leitura -->
+  <div class="progress-track" aria-hidden="true">
+    <div class="progress-fill" id="readingProgress"></div>
+  </div>
+
+  <!-- Navegação superior rápida -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#topo" class="brand-tag">
+        <span class="brand-dot"></span>
+        EMY EMYS · Precifique Sem Medo
+      </a>
+      <nav class="nav-pills" aria-label="Capítulos do guia">
+        <a href="#cap1" class="nav-pill">1. Faturamento x Lucro</a>
+        <a href="#cap2" class="nav-pill">2. Custos e Lote</a>
+        <a href="#cap3" class="nav-pill">3. Sua Hora &amp; Gastos</a>
+        <a href="#cap4" class="nav-pill">4. Formação de Preço</a>
+        <a href="#cap5" class="nav-pill">5. Markup x Margem</a>
+        <a href="#cap6" class="nav-pill">6. Valor Percebido</a>
+        <a href="#cap7" class="nav-pill">7. Ponto de Equilíbrio</a>
+        <a href="#cap8" class="nav-pill">8. Exemplo Completo</a>
+        <a href="#cap9" class="nav-pill">9. Ficha Prática</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Capa / Hero -->
+  <section class="hero" id="topo">
+    <div class="hero-inner">
+      <span class="eyebrow">Guia Interativo &amp; Simuladores Práticos</span>
+      <h1>Precifique <span>Sem Medo</span></h1>
+      <p class="hero-subtitle">
+        Um guia prático e interativo para entender os números do seu negócio, parar de chutar preços e calcular seu lucro real com segurança — direto pelo celular ou computador.
+      </p>
+      <div class="pillars">
+        <span class="pillar-badge">Custos Reais</span>
+        <span class="pillar-badge">Formação de Preço</span>
+        <span class="pillar-badge">Margem de Contribuição</span>
+        <span class="pillar-badge">Ponto de Equilíbrio</span>
+      </div>
+      <div class="hero-actions">
+        <a href="#cap1" class="btn btn-cta">Começar leitura guiada</a>
+        <a href="#calc-preco" class="btn btn-outline-hero">Ir direto para a calculadora</a>
+      </div>
+    </div>
+  </section>
+
+  <main>
+
+    <!-- ======================================================================
+         CAPÍTULO 1: FATURAMENTO NÃO É LUCRO + SIMULADOR DE RESULTADO DO MÊS
+         ====================================================================== -->
+    <article class="chapter reveal" id="cap1">
+      <div class="chapter-header">
+        <span class="chapter-num">Capítulo 01 · Mentalidade Financeira</span>
+        <h2>Você vende, recebe dinheiro... mas está lucrando?</h2>
+        <p class="chapter-lead">
+          Vender muito não significa necessariamente lucrar muito. O dinheiro que entra pelas vendas tem destino certo antes de virar ganho real.
+        </p>
+      </div>
+
+      <p>
+        Todo valor que entra no caixa precisa cobrir quatro frentes: os <strong>custos de produção</strong>, as <strong>despesas fixas</strong> da operação, as <strong>taxas e impostos</strong> aplicáveis e a <strong>remuneração do seu trabalho</strong>. Só depois de descontar tudo isso é possível avaliar o resultado do negócio.
+      </p>
+
+      <div class="grid-2">
+        <div class="concept-card">
+          <h3>Faturamento</h3>
+          <p>É o total bruto gerado pelas vendas no período. Mostra movimento no caixa, mas não garante sobra.</p>
+        </div>
+        <div class="concept-card">
+          <h3>Lucro</h3>
+          <p>É o resultado positivo que realmente sobra depois de pagar todos os custos, despesas, taxas e impostos.</p>
+        </div>
+      </div>
+
+      <div class="callout callout-warn">
+        <span class="callout-title">Atenção ao saldo da conta</span>
+        O dinheiro disponível na conta hoje não é necessariamente lucro livre para gastar. Pró-labore remunera o trabalho de gestão; lucro é o que sobra depois das despesas para remunerar o capital e o risco do negócio.
+      </div>
+
+      <!-- SIMULADOR EXTRA: RESULTADO OPERACIONAL DO MÊS (Pág. 13 do PDF) -->
+      <div class="tool-card">
+        <span class="tool-badge">Simulador 1 · Raio-X do Mês</span>
+        <h3>Calculadora de Resultado Operacional Simplificado</h3>
+        <p class="tool-desc">
+          Baseado no exemplo do capítulo "Custo, faturamento, lucro e margem": veja quanto realmente sobra no fim do mês.
+        </p>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="roFat">Faturamento do mês (R$)</label>
+            <input type="number" id="roFat" value="2000" min="0" step="10">
+          </div>
+          <div class="field">
+            <label for="roVar">Custos e despesas variáveis (R$)</label>
+            <input type="number" id="roVar" value="800" min="0" step="10">
+          </div>
+          <div class="field">
+            <label for="roFix">Despesas fixas do mês (R$)</label>
+            <input type="number" id="roFix" value="400" min="0" step="10">
+          </div>
+        </div>
+
+        <div class="result-panel">
+          <div class="result-grid">
+            <div class="metric">
+              <span class="metric-label">Resultado operacional</span>
+              <span class="metric-value good" id="resRoLucro">R$ 800,00</span>
+            </div>
+            <div class="metric">
+              <span class="metric-label">Margem operacional</span>
+              <span class="metric-value" id="resRoMargem">40,0%</span>
+            </div>
+          </div>
+          <p class="result-note">
+            Fórmula: <strong>Faturamento − Custos variáveis − Despesas fixas</strong>. Lembre-se de considerar também tributos, retiradas de pró-labore e eventuais juros não listados.
+          </p>
+        </div>
+      </div>
+
+      <div class="apply-box">
+        <div class="apply-box-header">✓ O que aplicar hoje</div>
+        <ul>
+          <li>Separe uma conta ou controle exclusivo para as entradas e saídas do negócio.</li>
+          <li>Registre diariamente: quanto vendeu, quanto gastou e quanto retirou.</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- ======================================================================
+         CAPÍTULO 2: DESCOBRINDO QUANTO CUSTA VENDER + CALCULADORA DE LOTE
+         ====================================================================== -->
+    <article class="chapter reveal" id="cap2">
+      <div class="chapter-header">
+        <span class="chapter-num">Capítulo 02 · Estrutura de Custos</span>
+        <h2>Descobrindo quanto realmente custa vender</h2>
+        <p class="chapter-lead">
+          Antes de escolher um preço, descubra quanto custa entregar o produto ou serviço pronto na mão do cliente.
+        </p>
+      </div>
+
+      <p>
+        Classifique cada gasto com critério para não esquecer nada nem contar o mesmo valor duas vezes:
+      </p>
+
+      <div class="grid-2">
+        <div class="concept-card">
+          <h3>Direto vs. Indireto</h3>
+          <p><strong>Direto:</strong> ligado diretamente ao produto (ingredientes, embalagem específica).<br><strong>Indireto:</strong> atende vários produtos ou a operação toda (energia geral, manutenção).</p>
+        </div>
+        <div class="concept-card">
+          <h3>Fixo vs. Variável</h3>
+          <p><strong>Variável:</strong> muda conforme a quantidade produzida ou vendida.<br><strong>Fixo:</strong> tende a permanecer estável dentro do período (aluguel, internet, mensalidades).</p>
+        </div>
+      </div>
+
+      <h3 style="margin: 1.5rem 0 0.5rem;">Custo proporcional e rendimento realmente aproveitável</h3>
+      <p>
+        Se você compra em uma quantidade maior e usa só uma parte, calcule o custo proporcional. Depois, some todos os insumos do lote e divida pelo <strong>rendimento realmente aproveitável</strong> — descontando perdas, sobras e unidades que não podem ser vendidas.
+      </p>
+
+      <div class="callout">
+        <span class="callout-title">Exemplo prático do guia</span>
+        1 kg (1.000 g) de chocolate custa <strong>R$ 40,00</strong> (R$ 0,04/g). Usando 200 g, o custo é <strong>R$ 8,00</strong>. Se uma receita completa custa R$ 17,20 e rende 20 unidades vendáveis, o custo por unidade é <strong>R$ 0,86</strong>.
+      </div>
+
+      <!-- SIMULADOR 2: CUSTO POR LOTE -->
+      <div class="tool-card" id="calc-lote">
+        <span class="tool-badge">Simulador 2 · Custo por Lote</span>
+        <h3>Calculadora de Custo Proporcional e Rendimento</h3>
+        <p class="tool-desc">
+          Informe o preço pago, a quantidade comprada e a quantidade usada. Mantenha sempre a mesma unidade (g com g, ml com ml, un com un).
+        </p>
+
+        <div class="lote-table-wrap">
+          <table class="lote-table" id="loteTable">
+            <thead>
+              <tr>
+                <th>Ingrediente / Item</th>
+                <th>Preço pago (R$)</th>
+                <th>Qtd. comprada</th>
+                <th>Qtd. usada</th>
+                <th>Custo usado</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="loteBody"></tbody>
+          </table>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:0.75rem; align-items:flex-end; justify-content:space-between; margin-bottom:1rem;">
+          <button type="button" class="btn btn-secondary btn-sm" id="addLoteRow">+ Adicionar item</button>
+          <div class="field" style="min-width:210px;">
+            <label for="rendimentoLote">Rendimento vendável (unidades)</label>
+            <input type="number" id="rendimentoLote" value="20" min="1" step="1">
+          </div>
+        </div>
+
+        <div class="result-panel">
+          <div class="result-grid">
+            <div class="metric">
+              <span class="metric-label">Custo total do lote</span>
+              <span class="metric-value" id="resTotalLote">R$ 17,20</span>
+            </div>
+            <div class="metric">
+              <span class="metric-label">Custo por unidade vendável</span>
+              <span class="metric-value highlight" id="resUnitLote">R$ 0,86</span>
+            </div>
+          </div>
+          <div style="margin-top:0.9rem; display:flex; flex-wrap:wrap; gap:0.6rem; align-items:center; justify-content:space-between;">
+            <span style="font-size:0.83rem; color:var(--text-secondary);">Quer usar esse custo unitário na calculadora de preço?</span>
+            <button type="button" class="btn btn-primary btn-sm" id="sendLoteToPreco">Enviar para Simulador de Preço →</button>
+          </div>
+        </div>
+      </div>
+
+      <h3 style="margin: 1.5rem 0 0.5rem;">Despesas fixas e rateio opcional</h3>
+      <p>
+        Você pode estimar uma parcela fixa por unidade dividindo a despesa fixa mensal pelo volume previsto de vendas (ex.: R$ 600 ÷ 300 unidades = <strong>R$ 2,00 por unidade</strong>). Se incluir essa parcela no custo-base do preço, não a desconte novamente na análise da margem de contribuição.
+      </p>
+
+      <div class="apply-box">
+        <div class="apply-box-header">✓ O que aplicar hoje</div>
+        <ul>
+          <li>Pese ou meça cada insumo da receita/serviço em vez de calcular "no olho".</li>
+          <li>Anote quantas unidades realmente saem prontas para venda (descontando perdas).</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- ======================================================================
+         CAPÍTULO 3: MÃO DE OBRA & GASTOS ESQUECIDOS
+         ====================================================================== -->
+    <article class="chapter reveal" id="cap3">
+      <div class="chapter-header">
+        <span class="chapter-num">Capítulo 03 · Seu Tempo &amp; Ralos Invisíveis</span>
+        <h2>Sua mão de obra vale dinheiro — e os gastos ocultos também</h2>
+        <p class="chapter-lead">
+          Investigue o caminho completo do pedido: compra, produção, divulgação, venda, recebimento e entrega.
+        </p>
+      </div>
+
+      <p>
+        Estime o tempo dedicado à produção ou execução do serviço e defina um valor por hora coerente. Separe a produção da gestão do negócio para nunca contar as mesmas horas duas vezes.
+      </p>
+
+      <!-- SIMULADOR 3: MÃO DE OBRA DIRETA POR UNIDADE -->
+      <div class="tool-card">
+        <span class="tool-badge">Simulador 3 · Valor do Seu Trabalho</span>
+        <h3>Calculadora de Mão de Obra Direta por Unidade</h3>
+        <p class="tool-desc">
+          Calcule quanto custa o seu tempo de produção em cada lote e quanto isso representa em cada unidade vendida.
+        </p>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="moHora">Valor da sua hora de produção (R$)</label>
+            <input type="number" id="moHora" value="15.00" min="0" step="0.50">
+          </div>
+          <div class="field">
+            <label for="moTempo">Horas gastas no lote/serviço</label>
+            <input type="number" id="moTempo" value="2" min="0" step="0.1">
+          </div>
+          <div class="field">
+            <label for="moUnid">Unidades produzidas nesse tempo</label>
+            <input type="number" id="moUnid" value="10" min="1" step="1">
+          </div>
+        </div>
+
+        <div class="result-panel">
+          <div class="result-grid">
+            <div class="metric">
+              <span class="metric-label">Mão de obra do lote</span>
+              <span class="metric-value" id="resMoLote">R$ 30,00</span>
+            </div>
+            <div class="metric">
+              <span class="metric-label">Mão de obra por unidade</span>
+              <span class="metric-value highlight" id="resMoUnit">R$ 3,00</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SIMULADOR 4: CHECKLIST INTERATIVO -->
+      <div class="tool-card">
+        <span class="tool-badge">Simulador 4 · Auditoria Rápida</span>
+        <h3>Checklist de Gastos Esquecidos</h3>
+        <p class="tool-desc">
+          Marque cada item que você já mapeou no seu negócio. O essencial é incluir cada gasto uma única vez.
+        </p>
+
+        <div class="checklist" id="checklistGastos">
+          <label class="check-item"><input type="checkbox"><span>Perdas, desperdícios e rendimento real aproveitável</span></label>
+          <label class="check-item"><input type="checkbox"><span>Gás, energia elétrica, água e manutenção</span></label>
+          <label class="check-item"><input type="checkbox"><span>Taxas de cartão, plataformas e comissões</span></label>
+          <label class="check-item"><input type="checkbox"><span>Entrega, transporte e frete</span></label>
+          <label class="check-item"><input type="checkbox"><span>Embalagens, etiquetas e materiais de apresentação</span></label>
+          <label class="check-item"><input type="checkbox"><span>Divulgação, telefone e ferramentas digitais</span></label>
+          <label class="check-item"><input type="checkbox"><span>Tempo de produção, atendimento e gestão</span></label>
+          <label class="check-item"><input type="checkbox"><span>Impostos e obrigações aplicáveis</span></label>
+          <label class="check-item"><input type="checkbox"><span>Pró-labore ou remuneração pela gestão, quando aplicável</span></label>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.84rem; font-weight:600; color:var(--text-secondary);">
+          <span id="checkCountText">0 de 9 itens revisados</span>
+          <button type="button" class="btn btn-secondary btn-sm" id="resetChecklist">Limpar marcações</button>
+        </div>
+        <div class="check-progress-bar">
+          <div class="check-progress-fill" id="checkProgressFill"></div>
+        </div>
+      </div>
+
+      <div class="apply-box">
+        <div class="apply-box-header">✓ O que aplicar hoje</div>
+        <ul>
+          <li>Cronometre o tempo real de produção e atendimento de um lote.</li>
+          <li>Confira as taxas reais descontadas pela sua maquininha ou plataforma de vendas.</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- ======================================================================
+         CAPÍTULO 4: FORMAÇÃO DE PREÇO + CALCULADORA COMPLETA
+         ====================================================================== -->
+    <article class="chapter reveal" id="cap4">
+      <div class="chapter-header">
+        <span class="chapter-num">Capítulo 04 · Matemática do Preço</span>
+        <h2>Como formar o preço de venda com segurança</h2>
+        <p class="chapter-lead">
+          O preço precisa cobrir o custo-base e também todos os percentuais que incidem sobre o valor final da venda.
+        </p>
+      </div>
+
+      <div class="formula-box">
+        <span class="label">Fórmula Oficial de Formação de Preço</span>
+        <div class="eq">Preço = Custo-base ÷ (1 − Percentuais Totais)</div>
+        <p class="sub">
+          Percentuais totais = taxas sobre a venda + impostos aplicáveis + comissões + margem desejada (soma sempre menor que 100%).
+        </p>
+      </div>
+
+      <!-- SIMULADOR 5: FORMAÇÃO DE PREÇO -->
+      <div class="tool-card" id="calc-preco">
+        <span class="tool-badge">Simulador 5 · Calculadora Principal</span>
+        <h3>Calculadora de Preço de Venda e Arredondamento</h3>
+        <p class="tool-desc">
+          Os valores iniciais seguem o exemplo didático do guia. Substitua pelos números reais do seu negócio para calcular na hora.
+        </p>
+
+        <h4 style="font-size:0.9rem; color:var(--brand-primary); margin-bottom:0.65rem;">1. Custos por unidade (R$)</h4>
+        <div class="form-grid">
+          <div class="field">
+            <label for="pMat">Matéria-prima / mercadoria</label>
+            <input type="number" id="pMat" value="8.00" min="0" step="0.01">
+          </div>
+          <div class="field">
+            <label for="pEmb">Embalagem e apresentação</label>
+            <input type="number" id="pEmb" value="1.00" min="0" step="0.01">
+          </div>
+          <div class="field">
+            <label for="pMod">Mão de obra direta</label>
+            <input type="number" id="pMod" value="3.00" min="0" step="0.01">
+          </div>
+          <div class="field">
+            <label for="pOut">Outros custos variáveis</label>
+            <input type="number" id="pOut" value="0.00" min="0" step="0.01">
+          </div>
+          <div class="field">
+            <label for="pFix">Parcela fixa alocada (opcional)</label>
+            <input type="number" id="pFix" value="2.00" min="0" step="0.01">
+          </div>
+        </div>
+
+        <h4 style="font-size:0.9rem; color:var(--brand-primary); margin:1rem 0 0.65rem;">2. Percentuais sobre a venda (%)</h4>
+        <div class="form-grid">
+          <div class="field">
+            <label for="pctTaxa">Taxa de pagamento (%)</label>
+            <input type="number" id="pctTaxa" value="5" min="0" max="99" step="0.1">
+          </div>
+          <div class="field">
+            <label for="pctImp">Impostos efetivos (%)</label>
+            <input type="number" id="pctImp" value="4" min="0" max="99" step="0.1">
+          </div>
+          <div class="field">
+            <label for="pctCom">Comissões / plataforma (%)</label>
+            <input type="number" id="pctCom" value="0" min="0" max="99" step="0.1">
+          </div>
+          <div class="field">
+            <label for="pctMarg">Margem desejada (%)</label>
+            <input type="number" id="pctMarg" value="20" min="0" max="99" step="0.1">
+          </div>
+        </div>
+
+        <div class="alert-inline" id="precoAlert">
+          A soma dos percentuais chegou a 100% ou mais. Reduza as taxas ou a margem desejada para calcular um preço viável.
+        </div>
+
+        <div class="result-panel" id="precoResultPanel">
+          <div class="result-grid">
+            <div class="metric">
+              <span class="metric-label">Custo-base total</span>
+              <span class="metric-value" id="resCustoBase">R$ 14,00</span>
+            </div>
+            <div class="metric">
+              <span class="metric-label">Soma dos percentuais</span>
+              <span class="metric-value" id="resPctTotal">29,0%</span>
+            </div>
+            <div class="metric">
+              <span class="metric-label">Preço calculado</span>
+              <span class="metric-value highlight" id="resPrecoCalc">R$ 19,72</span>
+            </div>
+          </div>
+
+          <div class="comp-bar" id="compBar">
+            <div class="comp-seg-custo" id="barCusto" style="width:71%"></div>
+            <div class="comp-seg-taxa" id="barTaxa" style="width:5%"></div>
+            <div class="comp-seg-imp" id="barImp" style="width:4%"></div>
+            <div class="comp-seg-marg" id="barMarg" style="width:20%"></div>
+          </div>
+          <div class="comp-legend" id="compLegend">
+            <span><i class="legend-dot" style="background:#0f3d3e"></i>Custo-base: <strong id="valCusto">R$ 14,00</strong></span>
+            <span><i class="legend-dot" style="background:#d48c1c"></i>Taxas/Com.: <strong id="valTaxa">R$ 0,99</strong></span>
+            <span><i class="legend-dot" style="background:#e05a47"></i>Tributos: <strong id="valImp">R$ 0,79</strong></span>
+            <span><i class="legend-dot" style="background:#0d8a58"></i>Margem planejada: <strong id="valMarg">R$ 3,94</strong></span>
+          </div>
+
+          <div style="margin-top:1.25rem; padding-top:1rem; border-top:1px solid var(--border-light); display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:0.9rem; align-items:center;">
+            <div class="field">
+              <label for="precoEscolhido">Preço arredondado escolhido (R$)</label>
+              <input type="number" id="precoEscolhido" value="19.90" min="0" step="0.01">
+            </div>
+            <div class="metric">
+              <span class="metric-label">Margem real no preço escolhido</span>
+              <span class="metric-value good" id="resMargemReal">20,6% (R$ 4,11)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="apply-box">
+        <div class="apply-box-header">✓ O que aplicar hoje</div>
+        <ul>
+          <li>Confirme sua alíquota tributária efetiva com sua contabilidade ou dados oficiais do seu enquadramento.</li>
+          <li>Ao arredondar (ex.: de R$ 19,72 para R$ 19,90), confira quanto cada percentual representa no novo preço.</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- ======================================================================
+         CAPÍTULO 5: MARKUP VS MARGEM
+         ====================================================================== -->
+    <article class="chapter reveal" id="cap5">
+      <div class="chapter-header">
+        <span class="chapter-num">Capítulo 05 · Armadilha Clássica</span>
+        <h2>Margem não é acréscimo sobre o custo</h2>
+        <p class="chapter-lead">
+          Acrescentar 50% sobre um custo de R$ 10,00 leva a R$ 15,00. A diferença de R$ 5,00 representa 33,3% do preço de venda — não 50%.
+        </p>
+      </div>
+
+      <div class="tool-card">
+        <span class="tool-badge">Simulador 6 · Comparador Rápido</span>
+        <h3>Simulador: Acréscimo (Markup) vs. Margem Real</h3>
+        <p class="tool-desc">Teste como um percentual aplicado direto sobre o custo se traduz na margem real da venda.</p>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="mkCusto">Custo do produto (R$)</label>
+            <input type="number" id="mkCusto" value="10.00" min="0.01" step="0.10">
+          </div>
+          <div class="field">
+            <label for="mkPct">Acréscimo sobre o custo (%)</label>
+            <input type="number" id="mkPct" value="50" min="0" step="1">
+          </div>
+        </div>
+
+        <div class="result-panel">
+          <div class="result-grid">
+            <div class="metric">
+              <span class="metric-label">Preço com acréscimo</span>
+              <span class="metric-value" id="mkPreco">R$ 15,00</span>
+            </div>
+            <div class="metric">
+              <span class="metric-label">Diferença bruta</span>
+              <span class="metric-value" id="mkDiff">R$ 5,00</span>
+            </div>
+            <div class="metric">
+              <span class="metric-label">Margem real sobre a venda</span>
+              <span class="metric-value highlight" id="mkMargem">33,3%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ======================================================================
+         CAPÍTULO 6: VALOR PERCEBIDO E CONCORRÊNCIA
+         ====================================================================== -->
+    <article class="chapter reveal" id="cap6">
+      <div class="chapter-header">
+        <span class="chapter-num">Capítulo 06 · Posicionamento</span>
+        <h2>O cliente acha caro? Entenda o valor — e não compita só pelo menor preço</h2>
+        <p class="chapter-lead">
+          Preço é a quantia paga. Valor percebido envolve qualidade, benefícios, confiança, apresentação, comodidade e experiência.
+        </p>
+      </div>
+
+      <p>
+        Conheça a concorrência, mas nunca copie preços sem conhecer os seus próprios custos. Se o preço necessário não parecer viável para um perfil de cliente, ajuste a oferta antes de cortar seu lucro no impulso:
+      </p>
+
+      <div class="grid-2">
+        <div class="concept-card">
+          <h3>Versão enxuta ou novo tamanho</h3>
+          <p>Ofereça uma opção menor, uma embalagem mais simples ou menos personalizações para criar uma faixa de entrada saudável.</p>
+        </div>
+        <div class="concept-card">
+          <h3>Diferenciais visíveis</h3>
+          <p>Mostre com clareza a qualidade dos ingredientes, o cuidado artesanal, a agilidade e a garantia do seu trabalho.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- ======================================================================
+         CAPÍTULO 7: MARGEM DE CONTRIBUIÇÃO E PONTO DE EQUILÍBRIO
+         ====================================================================== -->
+    <article class="chapter reveal" id="cap7">
+      <div class="chapter-header">
+        <span class="chapter-num">Capítulo 07 · Metas e Sustentabilidade</span>
+        <h2>Margem de contribuição e ponto de equilíbrio</h2>
+        <p class="chapter-lead">
+          A margem de contribuição mostra quanto sobra do preço depois de descontar os custos e despesas variáveis daquela venda para pagar as contas fixas do mês.
+        </p>
+      </div>
+
+      <div class="callout callout-warn">
+        <span class="callout-title">Atenção: não desconte despesas fixas duas vezes</span>
+        Na margem de contribuição, use apenas os custos e taxas variáveis. Depois, compare a contribuição total das vendas com as despesas fixas reais do período.
+      </div>
+
+      <div class="tool-card" id="calc-pe">
+        <span class="tool-badge">Simulador 7 · Meta Mensal</span>
+        <h3>Calculadora de Margem de Contribuição e Ponto de Equilíbrio</h3>
+        <p class="tool-desc">
+          Descubra o faturamento mínimo e a quantidade de unidades necessárias para empatar as despesas fixas do mês.
+        </p>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="pePreco">Preço de venda unitário (R$)</label>
+            <input type="number" id="pePreco" value="30.00" min="0.01" step="0.10">
+          </div>
+          <div class="field">
+            <label for="peCustoVar">Custos variáveis unitários (R$)</label>
+            <input type="number" id="peCustoVar" value="12.00" min="0" step="0.10">
+          </div>
+          <div class="field">
+            <label for="peTaxasVar">Taxas e impostos variáveis (R$)</label>
+            <input type="number" id="peTaxasVar" value="3.00" min="0" step="0.10">
+          </div>
+          <div class="field">
+            <label for="peDespFixas">Despesas fixas mensais reais (R$)</label>
+            <input type="number" id="peDespFixas" value="1500.00" min="0" step="10">
+          </div>
+        </div>
+
+        <div class="result-panel">
+          <div class="result-grid">
+            <div class="metric">
+              <span class="metric-label">Margem de contribuição (R$)</span>
+              <span class="metric-value good" id="resMcUnit">R$ 15,00</span>
+            </div>
+            <div class="metric">
+              <span class="metric-label">Margem de contribuição (%)</span>
+              <span class="metric-value" id="resMcPct">50,0%</span>
+            </div>
+            <div class="metric">
+              <span class="metric-label">Ponto de equilíbrio (R$/mês)</span>
+              <span class="metric-value highlight" id="resPeFat">R$ 3.000,00</span>
+            </div>
+            <div class="metric">
+              <span class="metric-label">Unidades necessárias / mês</span>
+              <span class="metric-value" id="resPeUnid">100 un.</span>
+            </div>
+          </div>
+          <p class="result-note">
+            Com vários produtos, a margem muda conforme a composição das vendas: use a margem média ponderada pelo mix real ou esperado.
+          </p>
+        </div>
+      </div>
+    </article>
+
+    <!-- ======================================================================
+         CAPÍTULO 8: DA COMPRA À VENDA — ESTUDO DE CASO COMPLETO
+         ====================================================================== -->
+    <article class="chapter reveal" id="cap8">
+      <div class="chapter-header">
+        <span class="chapter-num">Capítulo 08 · Estudo de Caso Guiado</span>
+        <h2>Da compra à venda: exercício completo sem dupla contagem</h2>
+        <p class="chapter-lead">
+          Veja como as duas análises (formação de preço e margem de contribuição) funcionam juntas na prática em um produto artesanal.
+        </p>
+      </div>
+
+      <div class="steps-timeline">
+        <div class="step-row">
+          <div class="step-badge">1</div>
+          <div>
+            <strong>Montagem do Custo-Base (R$ 14,00):</strong> Matéria-prima (R$ 8,00) + Embalagem (R$ 1,00) + Mão de obra direta (R$ 3,00) + Parcela fixa alocada (R$ 2,00).
+          </div>
+        </div>
+        <div class="step-row">
+          <div class="step-badge">2</div>
+          <div>
+            <strong>Formação do Preço (R$ 19,72):</strong> Aplicando 5% de taxa + 4% de tributos + 20% de margem desejada (= 29%), temos R$ 14,00 ÷ (1 − 0,29) = <strong>R$ 19,72</strong>.
+          </div>
+        </div>
+        <div class="step-row">
+          <div class="step-badge">3</div>
+          <div>
+            <strong>Análise da Margem de Contribuição (sem dupla contagem):</strong> Retira-se a parcela fixa de R$ 2,00, usando apenas os custos variáveis (R$ 8 + R$ 1 + R$ 3 = <strong>R$ 12,00</strong>) e as taxas/tributos variáveis sobre a venda. Depois, compara-se a margem total com as despesas fixas mensais reais.
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ======================================================================
+         CAPÍTULO 9: SUA FICHA DE PRECIFICAÇÃO COPIÁVEL
+         ====================================================================== -->
+    <article class="chapter reveal" id="cap9">
+      <div class="chapter-header">
+        <span class="chapter-num">Capítulo 09 · Registro Oficial</span>
+        <h2>Sua Ficha de Precificação</h2>
+        <p class="chapter-lead">
+          Documente os números do seu produto ou serviço, registre a fonte das taxas e revise sempre que custos ou fornecedores mudarem.
+        </p>
+      </div>
+
+      <div class="tool-card">
+        <span class="tool-badge">Simulador 8 · Ficha do Produto</span>
+        <h3>Ficha Completa de Precificação</h3>
+        <p class="tool-desc">Preencha e copie o resumo organizado para guardar nas suas notas ou enviar no WhatsApp.</p>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="fNome">Produto ou serviço</label>
+            <input type="text" id="fNome" placeholder="Ex.: Bolo de pote 250ml">
+          </div>
+          <div class="field">
+            <label for="fRend">Rendimento vendável do lote</label>
+            <input type="number" id="fRend" value="20" min="1">
+          </div>
+          <div class="field">
+            <label for="fCustoUnit">Custo variável por unidade (R$)</label>
+            <input type="number" id="fCustoUnit" value="12.00" step="0.01">
+          </div>
+          <div class="field">
+            <label for="fFixaUnit">Parcela fixa alocada (opcional R$)</label>
+            <input type="number" id="fFixaUnit" value="2.00" step="0.01">
+          </div>
+          <div class="field">
+            <label for="fPctTotal">Total de percentuais (taxas+imp.+margem %)</label>
+            <input type="number" id="fPctTotal" value="29" step="0.1">
+          </div>
+          <div class="field">
+            <label for="fPraticado">Preço praticado escolhido (R$)</label>
+            <input type="number" id="fPraticado" value="19.90" step="0.01">
+          </div>
+        </div>
+
+        <div class="result-panel">
+          <div class="result-grid">
+            <div class="metric">
+              <span class="metric-label">Custo-base da ficha</span>
+              <span class="metric-value" id="fResBase">R$ 14,00</span>
+            </div>
+            <div class="metric">
+              <span class="metric-label">Preço calculado</span>
+              <span class="metric-value highlight" id="fResCalc">R$ 19,72</span>
+            </div>
+            <div class="metric">
+              <span class="metric-label">Diferença vs. praticado</span>
+              <span class="metric-value good" id="fResDiff">+ R$ 0,18</span>
+            </div>
+          </div>
+
+          <div style="margin-top:1rem; display:flex; flex-wrap:wrap; gap:0.65rem; align-items:center;">
+            <button type="button" class="btn btn-cta btn-sm" id="copyFichaBtn">Copiar resumo da ficha</button>
+            <span id="copyFeedback" style="font-size:0.84rem; color:var(--success); font-weight:700;"></span>
+          </div>
+        </div>
+      </div>
+    </article>
+
+  </main>
+
+  <!-- Encerramento -->
+  <footer>
+    <p>
+      <strong>Você não precisa ter uma empresa grande para administrar seus números com profissionalismo.</strong><br>
+      Vender é importante. Vender sabendo quanto custa, quanto sobra e para onde vai cada parte do dinheiro é ainda melhor. Seu trabalho tem valor.
+    </p>
+    <p style="font-size:0.82rem; opacity:0.8;">
+      Nota: Os exemplos são didáticos. Adapte taxas, impostos, volume de vendas e valores à realidade do seu negócio.
+    </p>
+    <div class="signature">Com carinho, EMY EMYS</div>
+  </footer>
+
+  <!-- ========================================================================
+       JAVASCRIPT: SCROLLYTELLING, NAVEGAÇÃO ATIVA E TODOS OS SIMULADORES
+       ======================================================================== -->
+  <script>
+    const fmtBRL = (val) => {
+      if (!isFinite(val)) return 'R$ 0,00';
+      return val.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    };
+
+    const fmtPct = (val) => {
+      if (!isFinite(val)) return '0,0%';
+      return val.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + '%';
+    };
+
+    /* 1. BARRA DE PROGRESSO, SCROLL REVEAL E NAVEGAÇÃO ATIVA */
+    const progressFill = document.getElementById('readingProgress');
+    const navPills = document.querySelectorAll('.nav-pill');
+    const chapters = document.querySelectorAll('.chapter');
+
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      progressFill.style.width = `${Math.min(100, Math.max(0, pct))}%`;
+
+      let currentId = '';
+      chapters.forEach((sec) => {
+        const top = sec.offsetTop - 140;
+        if (scrollTop >= top) currentId = sec.getAttribute('id');
+      });
+
+      navPills.forEach((pill) => {
+        pill.classList.toggle('active', pill.getAttribute('href') === `#${currentId}`);
+      });
+    }, { passive: true });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) entry.target.classList.add('is-visible');
+      });
+    }, { threshold: 0.08 });
+
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+    /* 2. SIMULADOR 1: RESULTADO OPERACIONAL */
+    function calcRO() {
+      const fat = parseFloat(document.getElementById('roFat').value) || 0;
+      const cv = parseFloat(document.getElementById('roVar').value) || 0;
+      const cf = parseFloat(document.getElementById('roFix').value) || 0;
+      const lucro = fat - cv - cf;
+      const margem = fat > 0 ? (lucro / fat) * 100 : 0;
+
+      const elLucro = document.getElementById('resRoLucro');
+      elLucro.textContent = fmtBRL(lucro);
+      elLucro.className = 'metric-value ' + (lucro >= 0 ? 'good' : 'bad');
+      document.getElementById('resRoMargem').textContent = fmtPct(margem);
+    }
+    ['roFat', 'roVar', 'roFix'].forEach(id => document.getElementById(id).addEventListener('input', calcRO));
+    calcRO();
+
+    /* 3. SIMULADOR 2: CUSTO POR LOTE */
+    const loteBody = document.getElementById('loteBody');
+    const rendimentoInput = document.getElementById('rendimentoLote');
+    let currentUnitLote = 0.86;
+
+    const initialLoteItems = [
+      { nome: 'Chocolate (exemplo)', pago: 40.00, comp: 1000, usada: 200 },
+      { nome: 'Demais ingredientes + embalagens', pago: 9.20, comp: 1, usada: 1 }
+    ];
+
+    function calcLote() {
+      let total = 0;
+      loteBody.querySelectorAll('tr').forEach((tr) => {
+        const pago = parseFloat(tr.querySelector('.in-pago').value) || 0;
+        const comp = parseFloat(tr.querySelector('.in-comp').value) || 0;
+        const usada = parseFloat(tr.querySelector('.in-usada').value) || 0;
+        const custoItem = comp > 0 ? (pago / comp) * usada : 0;
+        tr.querySelector('.lote-cost-cell').textContent = fmtBRL(custoItem);
+        total += custoItem;
+      });
+
+      const rend = Math.max(1, parseFloat(rendimentoInput.value) || 1);
+      currentUnitLote = total / rend;
+
+      document.getElementById('resTotalLote').textContent = fmtBRL(total);
+      document.getElementById('resUnitLote').textContent = fmtBRL(currentUnitLote);
+    }
+
+    function createLoteRow(item = { nome: '', pago: 0, comp: 1000, usada: 0 }) {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td><input type="text" placeholder="Ex.: Farinha (g)" value="${item.nome}"></td>
+        <td><input type="number" class="in-pago" min="0" step="0.01" value="${item.pago}"></td>
+        <td><input type="number" class="in-comp" min="0.001" step="any" value="${item.comp}"></td>
+        <td><input type="number" class="in-usada" min="0" step="any" value="${item.usada}"></td>
+        <td class="lote-cost-cell">R$ 0,00</td>
+        <td><button type="button" class="btn-remove" title="Remover item">&times;</button></td>
+      `;
+      tr.querySelectorAll('input').forEach((inp) => inp.addEventListener('input', calcLote));
+      tr.querySelector('.btn-remove').addEventListener('click', () => {
+        if (loteBody.children.length > 1) {
+          tr.remove();
+          calcLote();
+        }
+      });
+      loteBody.appendChild(tr);
+      calcLote();
+    }
+
+    initialLoteItems.forEach(createLoteRow);
+    document.getElementById('addLoteRow').addEventListener('click', () => createLoteRow());
+    rendimentoInput.addEventListener('input', calcLote);
+
+    document.getElementById('sendLoteToPreco').addEventListener('click', () => {
+      const pMatInput = document.getElementById('pMat');
+      pMatInput.value = currentUnitLote.toFixed(2);
+      calcPreco();
+      document.getElementById('calc-preco').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    /* 4. SIMULADOR 3: MÃO DE OBRA DIRETA */
+    function calcMO() {
+      const hora = parseFloat(document.getElementById('moHora').value) || 0;
+      const tempo = parseFloat(document.getElementById('moTempo').value) || 0;
+      const unid = Math.max(1, parseFloat(document.getElementById('moUnid').value) || 1);
+      const lote = hora * tempo;
+      const unit = lote / unid;
+
+      document.getElementById('resMoLote').textContent = fmtBRL(lote);
+      document.getElementById('resMoUnit').textContent = fmtBRL(unit);
+    }
+    ['moHora', 'moTempo', 'moUnid'].forEach(id => document.getElementById(id).addEventListener('input', calcMO));
+    calcMO();
+
+    /* 5. SIMULADOR 4: CHECKLIST INTERATIVO */
+    const checkItems = document.querySelectorAll('#checklistGastos .check-item');
+    const checkCountText = document.getElementById('checkCountText');
+    const checkProgressFill = document.getElementById('checkProgressFill');
+
+    function updateChecklist() {
+      let checked = 0;
+      checkItems.forEach((label) => {
+        const box = label.querySelector('input');
+        label.classList.toggle('checked', box.checked);
+        if (box.checked) checked++;
+      });
+      checkCountText.textContent = `${checked} de ${checkItems.length} itens revisados`;
+      checkProgressFill.style.width = `${(checked / checkItems.length) * 100}%`;
+    }
+
+    checkItems.forEach((label) => label.querySelector('input').addEventListener('change', updateChecklist));
+    document.getElementById('resetChecklist').addEventListener('click', () => {
+      checkItems.forEach((label) => (label.querySelector('input').checked = false));
+      updateChecklist();
+    });
+
+    /* 6. SIMULADOR 5: FORMAÇÃO DE PREÇO */
+    const precoInputs = ['pMat', 'pEmb', 'pMod', 'pOut', 'pFix', 'pctTaxa', 'pctImp', 'pctCom', 'pctMarg', 'precoEscolhido'];
+
+    function calcPreco() {
+      const mat = parseFloat(document.getElementById('pMat').value) || 0;
+      const emb = parseFloat(document.getElementById('pEmb').value) || 0;
+      const mod = parseFloat(document.getElementById('pMod').value) || 0;
+      const out = parseFloat(document.getElementById('pOut').value) || 0;
+      const fix = parseFloat(document.getElementById('pFix').value) || 0;
+
+      const custoBase = mat + emb + mod + out + fix;
+
+      const taxa = (parseFloat(document.getElementById('pctTaxa').value) || 0) / 100;
+      const imp  = (parseFloat(document.getElementById('pctImp').value) || 0) / 100;
+      const com  = (parseFloat(document.getElementById('pctCom').value) || 0) / 100;
+      const marg = (parseFloat(document.getElementById('pctMarg').value) || 0) / 100;
+
+      const pctTotal = taxa + imp + com + marg;
+
+      document.getElementById('resCustoBase').textContent = fmtBRL(custoBase);
+      document.getElementById('resPctTotal').textContent = fmtPct(pctTotal * 100);
+
+      const alertBox = document.getElementById('precoAlert');
+      if (pctTotal >= 1) {
+        alertBox.style.display = 'block';
+        document.getElementById('resPrecoCalc').textContent = 'Revise %';
+        return;
+      } else {
+        alertBox.style.display = 'none';
+      }
+
+      const precoCalc = custoBase / (1 - pctTotal);
+      document.getElementById('resPrecoCalc').textContent = fmtBRL(precoCalc);
+
+      document.getElementById('valCusto').textContent = fmtBRL(custoBase);
+      document.getElementById('valTaxa').textContent = fmtBRL(precoCalc * (taxa + com));
+      document.getElementById('valImp').textContent = fmtBRL(precoCalc * imp);
+      document.getElementById('valMarg').textContent = fmtBRL(precoCalc * marg);
+
+      const custoPct = (1 - pctTotal) * 100;
+      document.getElementById('barCusto').style.width = `${Math.max(0, custoPct)}%`;
+      document.getElementById('barTaxa').style.width  = `${(taxa + com) * 100}%`;
+      document.getElementById('barImp').style.width   = `${imp * 100}%`;
+      document.getElementById('barMarg').style.width  = `${marg * 100}%`;
+
+      const escolhido = parseFloat(document.getElementById('precoEscolhido').value) || 0;
+      const margemRealReais = escolhido - custoBase - (escolhido * (taxa + imp + com));
+      const margemRealPct = escolhido > 0 ? (margemRealReais / escolhido) * 100 : 0;
+
+      const elMargemReal = document.getElementById('resMargemReal');
+      elMargemReal.textContent = `${fmtPct(margemRealPct)} (${fmtBRL(margemRealReais)})`;
+      elMargemReal.className = 'metric-value ' + (margemRealReais >= 0 ? 'good' : 'bad');
+    }
+
+    precoInputs.forEach((id) => document.getElementById(id).addEventListener('input', calcPreco));
+    calcPreco();
+
+    /* 7. SIMULADOR 6: MARKUP VS MARGEM */
+    function calcMarkup() {
+      const custo = parseFloat(document.getElementById('mkCusto').value) || 0;
+      const pct = parseFloat(document.getElementById('mkPct').value) || 0;
+      const preco = custo * (1 + pct / 100);
+      const diff = preco - custo;
+      const margemReal = preco > 0 ? (diff / preco) * 100 : 0;
+
+      document.getElementById('mkPreco').textContent = fmtBRL(preco);
+      document.getElementById('mkDiff').textContent = fmtBRL(diff);
+      document.getElementById('mkMargem').textContent = fmtPct(margemReal);
+    }
+    document.getElementById('mkCusto').addEventListener('input', calcMarkup);
+    document.getElementById('mkPct').addEventListener('input', calcMarkup);
+    calcMarkup();
+
+    /* 8. SIMULADOR 7: MARGEM DE CONTRIBUIÇÃO E PONTO DE EQUILÍBRIO */
+    function calcPE() {
+      const preco = parseFloat(document.getElementById('pePreco').value) || 0;
+      const custoVar = parseFloat(document.getElementById('peCustoVar').value) || 0;
+      const taxasVar = parseFloat(document.getElementById('peTaxasVar').value) || 0;
+      const despFixas = parseFloat(document.getElementById('peDespFixas').value) || 0;
+
+      const mcUnit = preco - custoVar - taxasVar;
+      const mcPct = preco > 0 ? mcUnit / preco : 0;
+
+      const elMcUnit = document.getElementById('resMcUnit');
+      elMcUnit.textContent = fmtBRL(mcUnit);
+      elMcUnit.className = 'metric-value ' + (mcUnit > 0 ? 'good' : 'bad');
+      document.getElementById('resMcPct').textContent = fmtPct(mcPct * 100);
+
+      if (mcUnit > 0 && mcPct > 0) {
+        const peFat = despFixas / mcPct;
+        const peUnid = Math.ceil(despFixas / mcUnit);
+        document.getElementById('resPeFat').textContent = fmtBRL(peFat);
+        document.getElementById('resPeUnid').textContent = `${peUnid} un.`;
+      } else {
+        document.getElementById('resPeFat').textContent = 'Inviável';
+        document.getElementById('resPeUnid').textContent = '—';
+      }
+    }
+    ['pePreco', 'peCustoVar', 'peTaxasVar', 'peDespFixas'].forEach((id) => {
+      document.getElementById(id).addEventListener('input', calcPE);
+    });
+    calcPE();
+
+    /* 9. SIMULADOR 8: FICHA DE PRECIFICAÇÃO COPIÁVEL */
+    function calcFicha() {
+      const cVar = parseFloat(document.getElementById('fCustoUnit').value) || 0;
+      const cFix = parseFloat(document.getElementById('fFixaUnit').value) || 0;
+      const pct = (parseFloat(document.getElementById('fPctTotal').value) || 0) / 100;
+      const prat = parseFloat(document.getElementById('fPraticado').value) || 0;
+
+      const base = cVar + cFix;
+      const calc = pct < 1 ? base / (1 - pct) : 0;
+      const diff = prat - calc;
+
+      document.getElementById('fResBase').textContent = fmtBRL(base);
+      document.getElementById('fResCalc').textContent = pct < 1 ? fmtBRL(calc) : 'Revise %';
+
+      const elDiff = document.getElementById('fResDiff');
+      elDiff.textContent = (diff >= 0 ? '+ ' : '- ') + fmtBRL(Math.abs(diff));
+      elDiff.className = 'metric-value ' + (diff >= 0 ? 'good' : 'bad');
+    }
+    ['fCustoUnit', 'fFixaUnit', 'fPctTotal', 'fPraticado'].forEach((id) => {
+      document.getElementById(id).addEventListener('input', calcFicha);
+    });
+    calcFicha();
+
+    document.getElementById('copyFichaBtn').addEventListener('click', () => {
+      const nome = document.getElementById('fNome').value.trim() || 'Produto / Serviço';
+      const rend = document.getElementById('fRend').value || '1';
+      const base = document.getElementById('fResBase').textContent;
+      const calc = document.getElementById('fResCalc').textContent;
+      const prat = fmtBRL(parseFloat(document.getElementById('fPraticado').value) || 0);
+      const hoje = new Date().toLocaleDateString('pt-BR');
+
+      const texto = [
+        `FICHA DE PRECIFICAÇÃO — ${nome.toUpperCase()}`,
+        `• Rendimento do lote: ${rend} unidades`,
+        `• Custo-base unitário: ${base}`,
+        `• Preço calculado: ${calc}`,
+        `• Preço praticado: ${prat}`,
+        `• Revisado em: ${hoje} (Guia Precifique Sem Medo · Emy Emys)`
+      ].join('\n');
+
+      navigator.clipboard.writeText(texto).then(() => {
+        const fb = document.getElementById('copyFeedback');
+        fb.textContent = '✓ Resumo copiado para a área de transferência!';
+        setTimeout(() => (fb.textContent = ''), 3500);
+      });
+    });
+  </script>
+</body>
+</html>
